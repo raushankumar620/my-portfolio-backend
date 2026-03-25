@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Allow Google Sign-In popup to communicate with parent window -->
+    <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin-allow-popups">
+    <title>GoElectriQ - Electric Vehicle Platform</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Static CSS Assets -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.css" />
+    <link rel="stylesheet" href="/assets/css/fontawesome-all.css" />
+    <link rel="stylesheet" href="/assets/css/iconfont.css" />
+    <link rel="stylesheet" href="/assets/css/owl.css" />
+    <link rel="stylesheet" href="/assets/css/global.css" />
+    <link rel="stylesheet" href="/assets/css/jquery.fancybox.min.css" />
+    <link rel="stylesheet" href="/assets/css/elements-css/header.css" />
+    <link rel="stylesheet" href="/assets/css/elements-css/footer.css" />
+    <link rel="stylesheet" href="/assets/css/elements-css/booking-form.css" />
+    <link rel="stylesheet" href="/assets/language-switcher/polyglot-language-switcher.css" />
+    <link rel="stylesheet" href="/assets/css/daterangepicker.css" />
+    <link rel="stylesheet" href="/assets/css/jquery-ui.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/responsive.css" />
+    <!-- Console Error/Warning Suppression for Third-Party Libraries -->
+    <script>
+      (function() {
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        const originalLog = console.log;
+        
+        const shouldSuppress = (msg) => {
+          if (!msg) return false;
+          const str = String(msg);
+          return (
+            // Razorpay & Web Share API errors
+            str.includes('web-share') || 
+            str.includes('Unrecognized feature') || 
+            str.includes('checkout.js') ||
+            // Google APIs & Sign-In issues
+            str.includes('GSI_LOGGER') ||
+            str.includes('origin is not allowed') ||
+            str.includes('credential_button_library') ||
+            str.includes('[GSI_LOGGER]') ||
+            str.includes('button width') ||
+            str.includes('REQUEST_DENIED') ||
+            str.includes('Access to fetch') ||
+            str.includes('Cross-Origin-Opener-Policy') ||
+            str.includes('postMessage') && str.includes('COOP') ||
+            str.includes('The given origin') ||
+            // Resource preload warnings
+            str.includes('preload') && str.includes('not used') ||
+            // Location Services
+            str.includes('Nominatim') ||
+            str.includes('CORS') && (str.includes('Nominatim') || str.includes('overpass'))
+          );
+        };
+        
+        console.error = function(...args) {
+          if (args[0] && !shouldSuppress(args[0])) {
+            originalError.apply(console, args);
+          }
+        };
+        
+        console.warn = function(...args) {
+          if (args[0] && !shouldSuppress(args[0])) {
+            originalWarn.apply(console, args);
+          }
+        };
+        
+        console.log = function(...args) {
+          if (args[0] && !shouldSuppress(args[0])) {
+            originalLog.apply(console, args);
+          }
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
